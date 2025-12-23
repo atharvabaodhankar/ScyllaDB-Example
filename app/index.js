@@ -25,16 +25,31 @@ initDB();
 
 // route: add user
 app.post("/add-user", async (req, res) => {
-  const { id, name } = req.body;
+  try {
+    const { id, name } = req.body;
 
-  await client.execute(
-    "INSERT INTO users (id, name) VALUES (?, ?)",
-    [id, name],
-    { prepare: true }
-  );
+    if (!id || !name) {
+      return res.status(400).json({
+        error: "id and name are required"
+      });
+    }
 
-  res.json({ message: "User added" });
+    await client.execute(
+      "INSERT INTO users (id, name) VALUES (?, ?)",
+      [id, name],
+      { prepare: true }
+    );
+
+    res.json({ message: "User added successfully" });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: "Internal server error"
+    });
+  }
 });
+
 
 // route: get users
 app.get("/users", async (req, res) => {
