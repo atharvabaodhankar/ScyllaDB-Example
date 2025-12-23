@@ -6,10 +6,11 @@ app.use(express.json()); // allows JSON body
 
 // connect to ScyllaDB
 const client = new cassandra.Client({
-  contactPoints: ["127.0.0.1"],
+  contactPoints: ["scylla"],
   localDataCenter: "datacenter1",
   keyspace: "demo"
 });
+
 
 // create table if not exists
 async function initDB() {
