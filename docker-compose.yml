@@ -10,5 +10,13 @@ services:
       - scylla_data:/var/lib/scylla
     command: --smp 1 --memory 750M
 
+  api:
+    build: ./app
+    container_name: api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - scylla
+
 volumes:
   scylla_data:
