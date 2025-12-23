@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  scylla:
+    image: scylladb/scylla
+    container_name: scylla
+    ports:
+      - "9042:9042"
+    volumes:
+      - scylla_data:/var/lib/scylla
+    command: --smp 1 --memory 750M
+
+volumes:
+  scylla_data:
