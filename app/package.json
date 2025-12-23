@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "dependencies": {
-    "cassandra-driver": "^4.7.2"
+    "cassandra-driver": "^4.7.2",
+    "express": "^5.2.1"
   }
 }
