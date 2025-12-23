@@ -13,14 +13,25 @@ const client = new cassandra.Client({
 
 
 // create table if not exists
-async function initDB() {
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS users (
-      id TEXT PRIMARY KEY,
-      name TEXT
-    )
-  `);
+async function initDB(retries = 10) {
+  try {
+    await client.execute(`
+      CREATE TABLE IF NOT EXISTS users (
+        id TEXT PRIMARY KEY,
+        name TEXT
+      )
+    `);
+    console.log("Connected to ScyllaDB");
+  } catch (err) {
+    console.log("ScyllaDB not ready, retrying...", retries);
+    if (retries === 0) {
+      throw err;
+    }
+    await new Promise(res => setTimeout(res, 5000)); // wait 5 sec
+    return initDB(retries - 1);
+  }
 }
+
 
 initDB();
 
